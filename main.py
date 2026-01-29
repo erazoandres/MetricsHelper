@@ -4,7 +4,7 @@ from selenium.webdriver.common.keys import Keys
 import time
 import os
 from datetime import datetime
-from PIL import Image
+from PIL import Image, ImageGrab
 
 # URL de la hoja de cálculo
 url = "https://docs.google.com/spreadsheets/d/1ReqI4-Cqhwgxw-srFFnUHmFtEn--UFePgFNMowArEis/edit?gid=102146275#gid=102146275"
@@ -51,8 +51,9 @@ try:
     driver.find_element(By.TAG_NAME, "body").send_keys(Keys.ENTER)
     time.sleep(3)
     
-    # 5. Crear directorio de capturas (PRIMERO)
-    screenshot_dir = "pantallazos"
+    # 5. Crear directorio de capturas con fecha (PRIMERO)
+    screenshot_date = datetime.now().strftime("%Y-%m-%d")
+    screenshot_dir = os.path.join("pantallazos", screenshot_date)
     if not os.path.exists(screenshot_dir):
         os.makedirs(screenshot_dir)
     
@@ -69,9 +70,36 @@ try:
     cropped_img.save(cropped_path)
     print(f"Imagen recortada guardada en: {cropped_path}")
     
-    # 9. Eliminar la imagen grande original
-    os.remove(screenshot_path)
-    print(f"Imagen original eliminada: {screenshot_path}")
+    # 9. Guardar la imagen original completa
+    print(f"Imagen original guardada en: {screenshot_path}")
+    
+    # 10. Capturar pantallazo de la barra de tareas
+    # La barra de tareas está en la parte inferior (generalmente desde y=1080 en pantalla 1920x1080)
+    taskbar_screenshot = ImageGrab.grab()
+    taskbar_width, taskbar_height = taskbar_screenshot.size
+    taskbar_y_start = taskbar_height - 40  # Últimos 40 píxeles (altura típica de barra de tareas)
+    taskbar_cropped = taskbar_screenshot.crop((0, taskbar_y_start, taskbar_width, taskbar_height))
+    taskbar_path = os.path.join(screenshot_dir, f"taskbar_{timestamp}.png")
+    taskbar_cropped.save(taskbar_path)
+    print(f"Pantallazo de barra de tareas guardado en: {taskbar_path}")
+    
+    # 11. Combinar imagen del navegador con la barra de tareas al borde inferior
+    browser_img = Image.open(screenshot_path)
+    taskbar_img = Image.open(taskbar_path)
+    
+    # Redimensionar barra de tareas si es necesario para que coincida con el ancho
+    if taskbar_img.width != browser_img.width:
+        taskbar_img = taskbar_img.resize((browser_img.width, taskbar_img.height))
+    
+    # Crear imagen combinada
+    combined_height = browser_img.height + taskbar_img.height
+    combined_img = Image.new('RGB', (browser_img.width, combined_height))
+    combined_img.paste(browser_img, (0, 0))
+    combined_img.paste(taskbar_img, (0, browser_img.height))
+    
+    combined_path = os.path.join(screenshot_dir, f"soler_search_combined_{timestamp}.png")
+    combined_img.save(combined_path)
+    print(f"Imagen combinada guardada en: {combined_path}")
     
     time.sleep(1)
     
