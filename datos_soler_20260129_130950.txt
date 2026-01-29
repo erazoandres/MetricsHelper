@@ -1,7 +1,0 @@
-DATOS CAPTURADOS DE LA BÚSQUEDA: soler
-================================================================================
-
-⚠️ No se encontraron datos en las columnas 2, 3, 4
-Debug info:
-  Total de filas encontradas: 0
-  Captura completada
