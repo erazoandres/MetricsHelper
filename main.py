@@ -59,14 +59,14 @@ try:
     
     # 6. Tomar pantallazo
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    screenshot_path = os.path.join(screenshot_dir, f"soler_search_{timestamp}.png")
+    screenshot_path = os.path.join(screenshot_dir, f"captura_completa_{timestamp}.png")
     driver.save_screenshot(screenshot_path)
     
     # 8. Recortar la imagen con las coordenadas especificadas
     # Coordenadas: x=65, y=711, ancho=1345, alto=169
     img = Image.open(screenshot_path)
     cropped_img = img.crop((65, 711, 65 + 1345, 711 + 169))
-    cropped_path = os.path.join(screenshot_dir, f"soler_search_cropped_{timestamp}.png")
+    cropped_path = os.path.join(screenshot_dir, f"captura_recortada_{timestamp}.png")
     cropped_img.save(cropped_path)
     print(f"Imagen recortada guardada en: {cropped_path}")
     
@@ -79,7 +79,7 @@ try:
     taskbar_width, taskbar_height = taskbar_screenshot.size
     taskbar_y_start = taskbar_height - 40  # Últimos 40 píxeles (altura típica de barra de tareas)
     taskbar_cropped = taskbar_screenshot.crop((0, taskbar_y_start, taskbar_width, taskbar_height))
-    taskbar_path = os.path.join(screenshot_dir, f"taskbar_{timestamp}.png")
+    taskbar_path = os.path.join(screenshot_dir, f"barra_tareas_{timestamp}.png")
     taskbar_cropped.save(taskbar_path)
     print(f"Pantallazo de barra de tareas guardado en: {taskbar_path}")
     
@@ -97,9 +97,14 @@ try:
     combined_img.paste(browser_img, (0, 0))
     combined_img.paste(taskbar_img, (0, browser_img.height))
     
-    combined_path = os.path.join(screenshot_dir, f"soler_search_combined_{timestamp}.png")
+    combined_path = os.path.join(screenshot_dir, f"captura_final_{timestamp}.png")
     combined_img.save(combined_path)
     print(f"Imagen combinada guardada en: {combined_path}")
+    
+    # Eliminar las imágenes originales que ya no son necesarias
+    os.remove(screenshot_path)
+    os.remove(taskbar_path)
+    print("Imágenes originales eliminadas después de combinar.")
     
     time.sleep(1)
     
