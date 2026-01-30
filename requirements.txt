@@ -1,0 +1,7 @@
+# Requerimientos para autopantallazos
+selenium
+Pillow
+pandas
+matplotlib
+numpy
+requests
