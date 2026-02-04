@@ -1,3 +1,5 @@
-@echo off
+
 cd /d "%~dp0"
-start /b pythonw main.py
+start "capturas" /min /b pythonw capturas.py
+start "obtener_datos" /min /b pythonw obtener_datos.py
+start "reporte" /min /b pythonw reporte.py

@@ -2,6 +2,8 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import numpy as np
+import os
+from datetime import datetime
 
 # Leer los datos del archivo CSV
 df = pd.read_csv('valores_yeferson_soler.csv', header=None, names=['retention1', 'retention2', 'retention3', 'fecha'])
@@ -46,6 +48,10 @@ ax.tick_params(axis='x', colors='white')
 ax.tick_params(axis='y', colors='white')
 fig.tight_layout(pad=2)
 
-# Guardar el gráfico como imagen
-plt.savefig('analisis_retencion.png', dpi=150)
+# Guardar el gráfico como imagen en carpeta pantallazos/reportes con nombre único
+output_dir = os.path.join('pantallazos', 'reportes')
+os.makedirs(output_dir, exist_ok=True)
+timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+output_path = os.path.join(output_dir, f'analisis_retencion_{timestamp}.png')
+plt.savefig(output_path, dpi=150)
 plt.show()

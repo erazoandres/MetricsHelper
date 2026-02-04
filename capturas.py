@@ -101,7 +101,7 @@ try:
     combined_img.save(combined_path)
     print(f"Imagen combinada guardada en: {combined_path}")
     
-    # Eliminar las imágenes originales que ya no son necesarias
+    # Eliminar las imágenes originales que1 ya no son necesarias
     os.remove(screenshot_path)
     os.remove(taskbar_path)
     print("Imágenes originales eliminadas después de combinar.")
