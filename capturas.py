@@ -7,7 +7,7 @@ from datetime import datetime
 from PIL import Image, ImageGrab
 
 # URL de la hoja de cálculo
-url = "https://docs.google.com/spreadsheets/d/1ReqI4-Cqhwgxw-srFFnUHmFtEn--UFePgFNMowArEis/edit?gid=102146275#gid=102146275"
+url = "https://docs.google.com/spreadsheets/d/1ON22GGLWw41W_7i_El1GFtA9QMB7b5G692r2Grgnfiw/edit?gid=1839905253#gid=1839905253"
 
 # Configurar opciones del navegador
 options = webdriver.ChromeOptions()
